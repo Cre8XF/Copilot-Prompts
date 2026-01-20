@@ -1,0 +1,8 @@
+[
+  {"id":"outlook","title":"Outlook – E-post","description":"Skrive, svare, oppsummere og følge opp e-post"},
+  {"id":"teams","title":"Teams – Møter","description":"Møtereferat, oppgaver og samarbeid"},
+  {"id":"word","title":"Word – Dokumenter","description":"Struktur, kvalitet og tydelig språk"},
+  {"id":"excel","title":"Excel – Analyse","description":"Tall, innsikt og beslutningsgrunnlag"},
+  {"id":"powerpoint","title":"PowerPoint – Presentasjoner","description":"Slides, struktur og ledersammendrag"},
+  {"id":"general","title":"Generelle prompter","description":"Kan brukes i alle Copilot-flater"}
+]

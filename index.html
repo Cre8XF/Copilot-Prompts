@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copilot Prompt-bibliotek</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Copilot Prompt-bibliotek</h1>
+            <p class="subtitle">Ferdige prompter for Microsoft 365 Copilot</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div id="categories-container" class="categories-grid"></div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Copilot Prompt-bibliotek | Microsoft 365</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Last inn kategorier
+        const container = document.getElementById('categories-container');
+        
+        fetch('assets/data/categories.json')
+            .then(response => response.json())
+            .then(categories => {
+                categories.forEach(cat => {
+                    const card = document.createElement('a');
+                    card.href = `prompts.html?category=${cat.id}`;
+                    card.className = 'category-card';
+                    
+                    card.innerHTML = `
+                        <h2>${cat.title}</h2>
+                        <p>${cat.description}</p>
+                    `;
+                    
+                    container.appendChild(card);
+                });
+            })
+            .catch(error => {
+                console.error('Feil ved lasting av kategorier:', error);
+                container.innerHTML = '<p>Kunne ikke laste kategorier.</p>';
+            });
+    </script>
+</body>
+</html>
